@@ -1,200 +1,191 @@
-@php
-    $assetBase = asset('assets/admin-dashboard');
-
-    $navigation = $navigation ?? [
-        ['label' => 'Dashboard', 'icon' => 'e1f64.svg', 'url' => '#', 'active' => true],
-        ['label' => 'Peminjaman', 'icon' => 'd8501.svg', 'url' => '#'],
-        ['label' => 'Pengembalian', 'icon' => 'af76a.svg', 'url' => '#'],
-        ['label' => 'Data Barang', 'icon' => '8bb39.svg', 'url' => '#'],
-        ['label' => 'Pengguna', 'icon' => '7b57c.svg', 'url' => '#'],
-        ['label' => 'Laporan', 'icon' => 'd024b.svg', 'url' => '#'],
-    ];
-
-    $statistics = $statistics ?? [
-        ['label' => 'Total Barang', 'value' => 120, 'icon' => 'b92f6.svg', 'tone' => 'green'],
-        ['label' => 'Total Peminjaman', 'value' => 85, 'icon' => '09ad7.svg', 'tone' => 'teal'],
-        ['label' => 'Total Pengembalian', 'value' => 78, 'icon' => '65ea3.svg', 'tone' => 'red'],
-        ['label' => 'Pengguna', 'value' => 245, 'icon' => 'b90ee.svg', 'tone' => 'orange'],
-    ];
-
-    $activities = $activities ?? [
-        ['title' => 'Peminjaman baru oleh Budi Santoso', 'time' => '2 jam yang lalu', 'icon' => '076eb.svg', 'tone' => 'orange'],
-        ['title' => 'Pengembalian dari Siti Rahayu', 'time' => '3 jam yang lalu', 'icon' => 'd434d.svg', 'tone' => 'yellow'],
-        ['title' => 'Peminjaman baru oleh Andi Pratama', 'time' => '5 jam yang lalu', 'icon' => '4174d.svg', 'tone' => 'blue'],
-    ];
-@endphp
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $pageTitle ?? 'Dashboard Admin' }} — Kemah.in</title>
+    <title>Dashboard Admin | Kemah.in</title>
     <link rel="stylesheet" href="{{ asset('css/admin-dashboard.css') }}">
 </head>
 <body>
-    <div class="admin-shell" data-sidebar-open="false">
-        <aside class="sidebar" id="admin-sidebar" aria-label="Navigasi admin">
-            <a class="brand" href="#" aria-label="Kemah.in">
-                <span class="brand-mark" aria-hidden="true">
-                    <img src="{{ $assetBase }}/logo-kemahin.png" alt="">
-                </span>
+    <div class="admin-dashboard">
+        <aside class="sidebar" id="adminSidebar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <img src="{{ asset('assets/admin-dashboard/logo-kemahin.png') }}" alt="">
+                </div>
                 <span>Kemah.in</span>
-            </a>
+            </div>
 
-            <nav class="sidebar-nav">
-                @foreach ($navigation as $item)
-                    <a
-                        class="nav-item {{ ($item['active'] ?? false) ? 'is-active' : '' }}"
-                        href="{{ $item['url'] }}"
-                        @if ($item['active'] ?? false) aria-current="page" @endif
-                    >
-                        <img src="{{ $assetBase }}/{{ $item['icon'] }}" alt="" aria-hidden="true">
-                        <span>{{ $item['label'] }}</span>
-                    </a>
-                @endforeach
+            <nav class="sidebar-nav" aria-label="Navigasi admin">
+                <a class="nav-item active" href="{{ route('admin.dashboard') }}" aria-current="page">
+                    <img src="{{ asset('assets/admin-dashboard/logo-dashboard.svg') }}" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/peminjaman') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-peminjaman.svg') }}" alt="">
+                    <span>Peminjaman</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/pengembalian') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-pengembalian.svg') }}" alt="">
+                    <span>Pengembalian</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/barang') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-barang.svg') }}" alt="">
+                    <span>Data Barang</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/pengguna') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-pengguna.svg') }}" alt="">
+                    <span>Pengguna</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/laporan') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-laporan.svg') }}" alt="">
+                    <span>Laporan</span>
+                </a>
             </nav>
 
-            <form class="logout-form" method="POST" action="{{ $logoutUrl ?? '#' }}">
-                @csrf
-                <button class="nav-item logout-button" type="submit">
-                    <img src="{{ $assetBase }}/30468.svg" alt="" aria-hidden="true">
-                    <span>Keluar</span>
-                </button>
-            </form>
+            <a class="nav-item sign-out" href="{{ url('/logout') }}">
+                <img src="{{ asset('assets/admin-dashboard/logo-logout.svg') }}" alt="">
+                <span>Keluar</span>
+            </a>
         </aside>
 
-        <button class="sidebar-scrim" type="button" aria-label="Tutup navigasi" data-sidebar-close></button>
+        <button class="sidebar-backdrop" type="button" data-sidebar-close aria-label="Tutup navigasi"></button>
 
-        <div class="page-column">
+        <div class="dashboard-main">
             <header class="topbar">
-                <div class="topbar-start">
-                    <button
-                        class="menu-button"
-                        type="button"
-                        aria-controls="admin-sidebar"
-                        aria-expanded="false"
-                        aria-label="Buka navigasi"
-                        data-sidebar-toggle
-                    >
-                        <img src="{{ $assetBase }}/ecd4d.svg" alt="">
-                    </button>
-                    <span class="panel-label">PANEL ADMIN</span>
-                </div>
+                <button class="menu-button" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="false">
+                    <img src="{{ asset('assets/admin-dashboard/logo-strip.svg') }}" alt="">
+                    <span class="sr-only">Buka navigasi</span>
+                </button>
+                <span class="panel-label">PANEL ADMIN</span>
 
-                <button class="profile-button" type="button" aria-label="Buka menu profil">
-                    <span class="avatar" aria-hidden="true">
-                        <img src="{{ $assetBase }}/avatar-admin.jpg" alt="">
+                <button class="admin-profile" type="button">
+                    <span class="admin-avatar" aria-hidden="true">
+                        <img src="{{ asset('assets/admin-dashboard/avatar-admin.jpg') }}" alt="">
                     </span>
-                    <span>Halo, {{ $adminName ?? 'Admin' }}</span>
-                    <span class="chevron" aria-hidden="true">v</span>
+                    <span>Halo, Admin</span>
                 </button>
             </header>
 
-            <main class="dashboard">
-                <section class="hero" aria-labelledby="dashboard-title">
-                    <div class="hero-copy">
-                        <h1 id="dashboard-title">Dashboard Admin</h1>
-                        <p>Ringkasan operasional Kemah.in</p>
-                    </div>
-                    <div class="hero-image" aria-hidden="true">
-                        <img src="{{ $assetBase }}/hero-camping.png" alt="">
-                    </div>
-                </section>
+            <section class="hero">
+                <div class="hero-copy">
+                    <h1>Dashboard Admin</h1>
+                    <p>Ringkasan operasional Kemah.in</p>
+                </div>
+                <div class="hero-image" aria-hidden="true">
+                    <img src="{{ asset('assets/admin-dashboard/hero-camping.png') }}" alt="">
+                </div>
+            </section>
 
+            <main class="dashboard-content">
                 <section class="statistics-grid" aria-label="Ringkasan statistik">
-                    @foreach ($statistics as $statistic)
-                        <article class="stat-card">
-                            <span class="icon-badge tone-{{ $statistic['tone'] }}">
-                                <img src="{{ $assetBase }}/{{ $statistic['icon'] }}" alt="">
-                            </span>
-                            <p>{{ $statistic['label'] }}</p>
-                            <strong>{{ number_format($statistic['value'], 0, ',', '.') }}</strong>
-                        </article>
-                    @endforeach
+                    <article class="stat-card">
+                        <span class="stat-icon stat-icon--green">
+                            <img src="{{ asset('assets/admin-dashboard/logo-total-barang.svg') }}" alt="">
+                        </span>
+                        <p>Total Barang</p>
+                        <strong>120</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon stat-icon--teal">
+                            <img src="{{ asset('assets/admin-dashboard/logo-total-peminjaman.svg') }}" alt="">
+                        </span>
+                        <p>Total Peminjaman</p>
+                        <strong>85</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon stat-icon--red">
+                            <img src="{{ asset('assets/admin-dashboard/logo-total-pengembalian.svg') }}" alt="">
+                        </span>
+                        <p>Total Pengembalian</p>
+                        <strong>78</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon stat-icon--orange">
+                            <img src="{{ asset('assets/admin-dashboard/logo-pengguna2.svg') }}" alt="">
+                        </span>
+                        <p>Pengguna</p>
+                        <strong>245</strong>
+                    </article>
                 </section>
 
-                <div class="content-grid">
-                    <section class="panel chart-panel" aria-labelledby="chart-title">
+                <section class="dashboard-panels">
+                    <article class="panel chart-panel">
                         <header class="panel-header">
-                            <h2 id="chart-title">Statistik Peminjaman</h2>
+                            <h2>Statistik Peminjaman</h2>
                             <span>Jan – Jun</span>
                         </header>
-                        <div class="chart" role="img" aria-label="Grafik peminjaman Januari hingga Juni">
-                            <div class="y-axis" aria-hidden="true">
-                                <span>100</span>
-                                <span>75</span>
-                                <span>50</span>
-                                <span>25</span>
-                                <span>0</span>
-                            </div>
-                            <div class="chart-plot">
-                                <div class="grid-lines" aria-hidden="true">
-                                    <i></i><i></i><i></i><i></i><i></i>
-                                </div>
-                                <img class="trend-line" src="{{ $assetBase }}/b4f73.svg" alt="">
-                                <div class="x-axis" aria-hidden="true">
-                                    <span>Jan</span><span>Feb</span><span>Mar</span>
-                                    <span>Apr</span><span>Mei</span><span>Jun</span>
-                                </div>
+                        <div class="chart-scroll">
+                            <div class="chart-stage" role="img" aria-label="Grafik peminjaman Januari sampai Juni">
+                                <span class="axis-value axis-100">100</span>
+                                <span class="axis-value axis-75">75</span>
+                                <span class="axis-value axis-50">50</span>
+                                <span class="axis-value axis-25">25</span>
+                                <span class="axis-value axis-0">0</span>
+                                <span class="grid-line grid-100"></span>
+                                <span class="grid-line grid-75"></span>
+                                <span class="grid-line grid-50"></span>
+                                <span class="grid-line grid-25"></span>
+                                <span class="grid-line grid-0"></span>
+                                <img class="trend-image" src="{{ asset('assets/admin-dashboard/stat.svg') }}" alt="">
+                                <span class="month month-jan">Jan</span>
+                                <span class="month month-feb">Feb</span>
+                                <span class="month month-mar">Mar</span>
+                                <span class="month month-apr">Apr</span>
+                                <span class="month month-may">Mei</span>
+                                <span class="month month-jun">Jun</span>
                             </div>
                         </div>
-                    </section>
+                    </article>
 
-                    <section class="panel activity-panel" aria-labelledby="activity-title">
+                    <article class="panel activity-panel">
                         <header class="panel-header">
-                            <h2 id="activity-title">Aktivitas Terbaru</h2>
+                            <h2>Aktivitas Terbaru</h2>
                         </header>
                         <div class="activity-list">
-                            @foreach ($activities as $activity)
-                                <article class="activity-item">
-                                    <span class="activity-icon tone-{{ $activity['tone'] }}">
-                                        <img src="{{ $assetBase }}/{{ $activity['icon'] }}" alt="">
-                                    </span>
-                                    <div>
-                                        <h3>{{ $activity['title'] }}</h3>
-                                        <p>{{ $activity['time'] }}</p>
-                                    </div>
-                                </article>
-                            @endforeach
+                            <div class="activity">
+                                <span class="activity-icon activity-icon--orange">
+                                    <img src="{{ asset('assets/admin-dashboard/logo-aktpinjam.svg') }}" alt="">
+                                </span>
+                                <div>
+                                    <p>Peminjaman baru oleh Budi Santoso</p>
+                                    <time>2 jam lalu</time>
+                                </div>
+                            </div>
+                            <div class="activity">
+                                <span class="activity-icon activity-icon--yellow">
+                                    <img src="{{ asset('assets/admin-dashboard/logo-aktkembali.svg') }}" alt="">
+                                </span>
+                                <div>
+                                    <p>Pengembalian dari Siti Rahayu</p>
+                                    <time>3 jam lalu</time>
+                                </div>
+                            </div>
+                            <div class="activity">
+                                <span class="activity-icon activity-icon--blue">
+                                    <img src="{{ asset('assets/admin-dashboard/logo-pengguna3.svg') }}" alt="">
+                                </span>
+                                <div>
+                                    <p>Peminjaman baru oleh Andi Pratama</p>
+                                    <time>5 jam lalu</time>
+                                </div>
+                            </div>
                         </div>
-                        <a class="see-all" href="{{ $activitiesUrl ?? '#' }}">Lihat Semua <span aria-hidden="true">→</span></a>
-                    </section>
-                </div>
+                        <a class="view-all" href="{{ url('/admin/peminjaman') }}">Lihat Semua →</a>
+                    </article>
+                </section>
 
-                <section class="follow-up" aria-labelledby="follow-up-title">
+                <section class="follow-up-panel">
                     <div>
-                        <h2 id="follow-up-title">Perlu ditindaklanjuti</h2>
-                        <p>{{ $pendingReturns ?? 7 }} peminjaman belum dikembalikan.</p>
+                        <h2>Perlu ditindaklanjuti</h2>
+                        <p>7 peminjaman belum dikembalikan</p>
                     </div>
-                    <a class="primary-button" href="{{ $loansUrl ?? '#' }}">
-                        <span>Kelola peminjaman</span>
-                        <span aria-hidden="true">→</span>
-                    </a>
+                    <a class="manage-button" href="{{ url('/admin/peminjaman') }}">Kelola peminjaman →</a>
                 </section>
             </main>
         </div>
     </div>
 
-    <script>
-        (() => {
-            const shell = document.querySelector('.admin-shell');
-            const toggle = document.querySelector('[data-sidebar-toggle]');
-            const close = document.querySelector('[data-sidebar-close]');
-
-            const setSidebar = (open) => {
-                shell.dataset.sidebarOpen = String(open);
-                toggle.setAttribute('aria-expanded', String(open));
-                document.body.classList.toggle('sidebar-visible', open);
-            };
-
-            toggle.addEventListener('click', () => setSidebar(shell.dataset.sidebarOpen !== 'true'));
-            close.addEventListener('click', () => setSidebar(false));
-            window.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape') setSidebar(false);
-            });
-        })();
-    </script>
+    <script src="{{ asset('js/admin-dashboard.js') }}"></script>
 </body>
 </html>
