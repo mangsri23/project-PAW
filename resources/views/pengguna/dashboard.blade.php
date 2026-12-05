@@ -10,67 +10,67 @@
 <body>
     <div class="user-dashboard">
         <aside class="sidebar" id="userSidebar">
-    <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-            <img src="{{ asset('assets/admin-dashboard/logo-kemahin.png') }}" alt="">
-        </div>
-        <span>Kemah.in</span>
-    </div>
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <img src="{{ asset('assets/admin-dashboard/logo-kemahin.png') }}" alt="">
+                </div>
+                <span>Kemah.in</span>
+            </div>
 
-    <nav class="sidebar-nav" aria-label="Navigasi pengguna">
-        <a class="nav-item active" href="{{ route('pengguna.dashboard') }}">
-            <img src="{{ asset('assets/admin-dashboard/logo-dashboard.svg') }}" alt="">
-            <span>Beranda</span>
-        </a>
+        <nav class="sidebar-nav" aria-label="Navigasi admin">
+                <a class="nav-item active" href="{{ route('admin.dashboard') }}" aria-current="page">
+                    <img src="{{ asset('assets/admin-dashboard/logo-dashboard.svg') }}" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/peminjaman') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-peminjaman.svg') }}" alt="">
+                    <span>Peminjaman</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/pengembalian') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-pengembalian.svg') }}" alt="">
+                    <span>Pengembalian</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/barang') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-barang.svg') }}" alt="">
+                    <span>Data Barang</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/pengguna') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-pengguna.svg') }}" alt="">
+                    <span>Pengguna</span>
+                </a>
+                <a class="nav-item" href="{{ url('/admin/laporan') }}">
+                    <img src="{{ asset('assets/admin-dashboard/logo-laporan.svg') }}" alt="">
+                    <span>Laporan</span>
+                </a>
+            </nav>
 
-        <a class="nav-item" href="{{ url('/katalog') }}">
-            <img src="{{ asset('assets/admin-dashboard/logo-barang.svg') }}" alt="">
-            <span>Katalog Barang</span>
-        </a>
-
-        <a class="nav-item" href="{{ url('/pengguna/peminjaman') }}">
-            <img src="{{ asset('assets/admin-dashboard/logo-peminjaman.svg') }}" alt="">
-            <span>Peminjaman Saya</span>
-        </a>
-
-        <a class="nav-item" href="{{ url('/pengguna/riwayat') }}">
-            <img src="{{ asset('assets/admin-dashboard/logo-pengembalian.svg') }}" alt="">
-            <span>Riwayat</span>
-        </a>
-
-        <a class="nav-item" href="{{ url('/pengguna/akun') }}">
-            <img src="{{ asset('assets/admin-dashboard/logo-pengguna.svg') }}" alt="">
-            <span>Akun Saya</span>
-        </a>
-    </nav>
-
-    <a class="nav-item sign-out" href="{{ url('/logout') }}">
-        <img src="{{ asset('assets/admin-dashboard/logo-logout.svg') }}" alt="">
-        <span>Keluar</span>
-    </a>
-</aside>
+            <a class="nav-item sign-out" href="{{ url('/logout') }}">
+                <img src="{{ asset('assets/admin-dashboard/logo-logout.svg') }}" alt="">
+                <span>Keluar</span>
+            </a>
+            
+        </aside>
 
         <button class="sidebar-backdrop" type="button" data-sidebar-close aria-label="Tutup navigasi"></button>
 
-        <div class="dashboard-main">
-            <header class="topbar">
-    <button class="menu-button" type="button"
-        data-sidebar-toggle
-        aria-controls="userSidebar"
-        aria-expanded="false">
+            <div class="dashboard-main">
+                <header class="topbar">
+                    <button class="menu-button" type="button"
+                        data-sidebar-toggle
+                        aria-controls="userSidebar"
+                        aria-expanded="false">
 
-        <img src="{{ asset('assets/admin-dashboard/logo-strip.svg') }}" alt="">
-        <span class="sr-only">Buka navigasi</span>
-    </button>
+                    <img src="{{ asset('assets/admin-dashboard/logo-strip.svg') }}" alt="">
+                    <span class="sr-only">Buka navigasi</span>
+                    </button>
+                    <span class="panel-label">AREA PENGGUNA</span>
 
-    <span class="panel-label">AREA PENGGUNA</span>
-
-    <button class="user-profile" type="button" data-profile-toggle>
-        <span class="user-avatar" aria-hidden="true">
-            <img src="{{ asset('assets/admin-dashboard/avatar-admin.jpg') }}" alt="">
-        </span>
-        <span>Halo, {{ auth()->user()->name ?? 'Budi' }}</span>
-    </button>
+                    <button class="user-profile" type="button" data-profile-toggle>
+                    <span class="user-avatar" aria-hidden="true">
+                        <img src="{{ asset('assets/admin-dashboard/avatar-admin.jpg') }}" alt="">
+                    </span>
+                    <span>Halo, {{ auth()->user()->name ?? 'Budi' }}</span>
+        </button>
 </header>
 
             <section class="hero">
@@ -86,22 +86,22 @@
             <main class="dashboard-content">
                 <section class="statistics-grid" aria-label="Ringkasan peminjaman">
                     <article class="stat-card">
-                        <span class="stat-icon stat-icon--green" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="m12 4 8 15H4zM12 10v4M12 17h.01"/></svg>
+                        <span class="stat-icon stat-icon--green">
+                            <img src="{{ asset('assets/admin-dashboard/logo-total-barang.svg') }}" alt="">
                         </span>
                         <p>Sedang Dipinjam</p>
                         <strong>2</strong>
                     </article>
                     <article class="stat-card">
-                        <span class="stat-icon stat-icon--teal" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM8 3v4M16 3v4M8 10h3M14 10h2M8 14h3M14 14h2"/></svg>
+                        <span class="stat-icon stat-icon--teal">
+                            <img src="{{ asset('assets/admin-dashboard/logo-total-peminjaman.svg') }}" alt="">
                         </span>
                         <p>Menunggu Persetujuan</p>
                         <strong>1</strong>
                     </article>
                     <article class="stat-card">
-                        <span class="stat-icon stat-icon--red" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></svg>
+                        <span class="stat-icon stat-icon--red">
+                            <img src="{{ asset('assets/admin-dashboard/logo-total-pengembalian.svg') }}" alt="">
                         </span>
                         <p>Selesai Dikembalikan</p>
                         <strong>8</strong>
@@ -147,20 +147,20 @@
                         </header>
                         <div class="reminder-list">
                             <div class="reminder">
-                                <span class="reminder-icon reminder-icon--orange" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24"><path d="M7 4h10v16H7zM9 2v4M15 2v4M9 12l2 2 4-4"/></svg>
+                                <span class="activity-icon activity-icon--orange">
+                                    <img src="{{ asset('assets/admin-dashboard/logo-aktpinjam.svg') }}" alt="">
                                 </span>
                                 <div><p>Kompor Portable menunggu persetujuan</p><time>Diajukkan 13 Nov 2026</time></div>
                             </div>
                             <div class="reminder">
-                                <span class="reminder-icon reminder-icon--yellow" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></svg>
+                                <span class="activity-icon activity-icon--yellow">
+                                    <img src="{{ asset('assets/admin-dashboard/logo-aktkembali.svg') }}" alt="">
                                 </span>
                                 <div><p>Pengembalian dalam 2 hari</p><time>2 barang · 15 Nov 2026</time></div>
                             </div>
                             <div class="reminder">
-                                <span class="reminder-icon reminder-icon--blue" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 15a5 5 0 0 1 7 5"/></svg>
+                                <span class="activity-icon activity-icon--blue">
+                                    <img src="{{ asset('assets/admin-dashboard/logo-pengguna3.svg') }}" alt="">
                                 </span>
                                 <div><p>Matras Camping telah dikembalikan</p><time>Selesai · 10 Nov 2026</time></div>
                             </div>

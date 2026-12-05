@@ -92,24 +92,18 @@ button {
 }
 
 .sidebar {
-    position: sticky;
-    top: 0;
-    align-self: flex-start;
-
-    width: 220px;
-    height: 100vh;
-    min-height: 100vh;
-    flex: 0 0 220px;
-
-    display: flex;
-    flex-direction: column;
-
-    overflow: hidden;
-    padding: 18px 0 20px;
-
-    background: var(--forest);
-    color: #fff;
+    position: fixed;
     z-index: 30;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    width: 258px;
+    min-height: 100dvh;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--green-900);
+    color: #fff;
 }
 
 .brand {
@@ -135,18 +129,19 @@ button {
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 2px;
 }
 
 .nav-item {
-    min-height: 36px;
     display: flex;
+    height: 70px;
     align-items: center;
-    gap: 9px;
-    padding: 0 17px;
-    color: #f1f5f2;
-    font-size: 11px;
-    transition: background .18s ease;
+    gap: 14px;
+    padding: 0 34px;
+    color: #fff;
+    font-family: "Inter:Regular", Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: normal;
 }
 
 .nav-item:hover,
@@ -155,7 +150,9 @@ button {
 }
 
 .nav-item.active {
-    border-radius: 0 9px 9px 0;
+    height: 66px;
+    border-radius: 0 16px 16px 0;
+    background: var(--green-700);
 }
 
 .nav-item svg {
@@ -167,6 +164,12 @@ button {
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+.nav-item img {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
 }
 
 .sign-out {
@@ -343,6 +346,15 @@ button {
     font-weight: 700;
 }
 
+.stat-icon {
+        width: 48px;
+        height: 48px;
+}
+
+.stat-icon img {
+        transform: scale(0.84);
+}
+
 .stat-icon svg {
     width: 19px;
     height: 19px;
@@ -378,6 +390,31 @@ button {
     margin-bottom: 15px;
 }
 
+.rentals-panel,
+.reminders-panel {
+    min-height: 218px;
+}
+
+.activity-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.reminder p {
+    margin: 0 0 7px;
+    font-size: 18px;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.activity-icon--orange { background: #fff0df; }
+.activity-icon--yellow { background: #fff3d5; }
+.activity-icon--blue { background: #e4f2f8; }
+
 .panel {
     min-width: 0;
     background: #fff;
@@ -388,7 +425,9 @@ button {
 
 .rentals-panel,
 .reminders-panel {
-    min-height: 218px;
+    min-height: 0;
+    height: fit-content;
+    align-self: start;
 }
 
 .panel-header {
@@ -721,6 +760,7 @@ button {
     flex: 0 0 220px;
     min-height: 100dvh;
     padding: 0 0 24px;
+    background: #193b2e;
 }
 
 .user-dashboard .brand {
@@ -1248,4 +1288,16 @@ button {
         margin-top: auto;
         margin-bottom: 0;
     }
+}
+
+/* Menyesuaikan tinggi card dengan isi */
+.dashboard-panels {
+    align-items: start;
+}
+
+.rentals-panel,
+.reminders-panel {
+    height: auto;
+    min-height: 0;
+    align-self: start;
 }
