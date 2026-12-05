@@ -12,143 +12,126 @@
 </head>
 <body class="bg-[#F5F7F6] text-gray-800 flex min-h-screen">
 
-    <aside class="w-64 bg-[#1E3A2F] text-white flex flex-col justify-between p-5 shrink-0">
-        <div>
-            <div class="flex flex-col items-center py-4 mb-6 border-b border-white/10">
-                <svg class="w-12 h-12 text-white mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l6-10 4 6 5-8 3 12H3z" />
+    <!-- SIDEBAR TERPUSAT -->
+    @include('partials.sidebar')
+
+    <!-- KONTEN UTAMA -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Bar -->
+        <header class="bg-white h-16 px-6 border-b border-gray-100 flex items-center justify-between">
+            <button type="button" onclick="toggleSidebar()" class="text-gray-600 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-100 transition" aria-label="Toggle Sidebar">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
-                <span class="text-xl font-bold tracking-wide">Kemah.in</span>
-                <span class="text-[11px] text-gray-300">Sewa Perlengkapan Camping</span>
-            </div>
+            </button>
 
-            <nav class="space-y-2 text-sm">
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 transition">
-                    <span>🏠</span> Dashboard
-                </a>
-                <a href="/penyewaan" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#4A7C59] text-white font-semibold shadow-sm">
-                    <span>🎒</span> Penyewaan
-                </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 transition">
-                    <span>🔄</span> Pengembalian
-                </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 transition">
-                    <span>⛺</span> Data Barang
-                </a>
-            </nav>
-        </div>
-
-        <div class="border-t border-white/10 pt-4">
-            <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm text-gray-300 hover:text-white transition">
-                <span>🚪</span> Keluar
-            </a>
-        </div>
-    </aside>
-
-    <main class="flex-1 flex flex-col">
-
-        <header class="bg-white h-16 px-8 flex items-center justify-between border-b border-gray-200">
-            <button class="text-gray-500 hover:text-gray-800 text-xl">☰</button>
-            <div class="flex items-center gap-3">
-                <img src="https://ui-avatars.com/api/?name=Penyewa+Kemah&background=1E3A2F&color=fff" alt="User" class="w-8 h-8 rounded-full">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-[#1E3A2F] text-white text-xs font-bold flex items-center justify-center">
+                    PK
+                </div>
                 <span class="text-sm font-medium text-gray-700">Halo, Penyewa ▾</span>
             </div>
         </header>
 
-        <div class="p-8 max-w-6xl w-full mx-auto">
-            <h1 class="text-2xl font-bold text-gray-900">Peminjaman Alat Camping</h1>
-            <p class="text-sm text-gray-500 mt-1">Pilih barang yang ingin disewa dan atur durasi peminjaman</p>
+        <main class="flex-1 p-6 md:p-8 max-w-6xl w-full mx-auto">
+            @if(session('success'))
+                <div class="mb-5 p-4 rounded-xl bg-green-100 border border-green-200 text-green-800 text-sm font-medium">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-            <div class="flex items-center justify-center my-8 max-w-xl mx-auto">
-                <div class="flex flex-col items-center">
-                    <div class="w-8 h-8 rounded-full bg-[#4A7C59] text-white flex items-center justify-center font-bold text-sm">1</div>
-                    <span class="text-xs font-semibold text-gray-800 mt-2">Pilih Barang</span>
+            @if($errors->any())
+                <div class="mb-5 p-4 rounded-xl bg-red-100 border border-red-200 text-red-700 text-sm">
+                    <ul class="list-disc list-inside space-y-1">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-                <div class="flex-1 h-1 bg-[#4A7C59] mx-2 -mt-5"></div>
-                <div class="flex flex-col items-center">
-                    <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold text-sm">2</div>
-                    <span class="text-xs text-gray-500 mt-2">Data & Keranjang</span>
+            @endif
+
+            <!-- Judul Halaman -->
+            <div class="mb-6">
+                <h1 class="text-2xl font-bold text-gray-900">Peminjaman Alat Camping</h1>
+                <p class="text-sm text-gray-500 mt-1">Pilih barang yang ingin disewa dan atur durasi peminjaman</p>
+            </div>
+
+            <!-- Stepper 3 Langkah -->
+            <div class="flex items-center justify-center gap-3 md:gap-6 mb-8 text-xs md:text-sm">
+                <div class="flex flex-col items-center gap-1.5">
+                    <span class="w-8 h-8 rounded-full bg-[#2E5A44] text-white font-bold flex items-center justify-center">1</span>
+                    <span class="font-semibold text-gray-800">Pilih Barang</span>
                 </div>
-                <div class="flex-1 h-1 bg-gray-300 mx-2 -mt-5"></div>
-                <div class="flex flex-col items-center">
-                    <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold text-sm">3</div>
-                    <span class="text-xs text-gray-500 mt-2">Konfirmasi & Bayar</span>
+                <div class="h-0.5 w-16 md:w-28 bg-[#2E5A44]"></div>
+                <div class="flex flex-col items-center gap-1.5">
+                    <span class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 font-semibold flex items-center justify-center">2</span>
+                    <span class="text-gray-400">Data &amp; Keranjang</span>
+                </div>
+                <div class="h-0.5 w-16 md:w-28 bg-gray-200"></div>
+                <div class="flex flex-col items-center gap-1.5">
+                    <span class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 font-semibold flex items-center justify-center">3</span>
+                    <span class="text-gray-400">Konfirmasi &amp; Bayar</span>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            @php
+                $barangAwal = $barangs->first();
+            @endphp
 
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <!-- Grid 2 Kolom -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+                <!-- KIRI: DAFTAR BARANG -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                     <h2 class="font-bold text-gray-800 mb-4">Daftar Barang</h2>
 
                     <div class="relative mb-4">
                         <input type="text" id="searchInput" onkeyup="cariBarang()" placeholder="🔍 Cari barang..."
-                               class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#4A7C59]">
+                               class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#2E5A44]">
                     </div>
 
                     <div class="space-y-3" id="daftarBarang">
-
-                        <div onclick="pilihBarang('Tenda Dome 4P', 50000, 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&q=80')"
-                             class="item-barang cursor-pointer flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-[#4A7C59] hover:bg-green-50/30 transition">
-                            <div class="flex items-center gap-3">
-                                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&q=80" class="w-14 h-12 object-cover rounded-md">
-                                <div>
-                                    <h3 class="nama-barang font-semibold text-sm text-gray-800">Tenda Dome 4P</h3>
-                                    <p class="text-xs text-gray-500">Rp 50.000 / hari</p>
+                        @forelse($barangs as $item)
+                            <div onclick="pilihBarang({{ $item->id }}, '{{ addslashes($item->nama_barang) }}', {{ $item->harga_sewa }}, '{{ $item->gambar }}')"
+                                 class="item-barang cursor-pointer flex items-center justify-between p-3 rounded-xl border border-gray-200 hover:border-[#2E5A44] hover:bg-green-50/30 transition">
+                                <div class="flex items-center gap-3">
+                                    <img src="{{ $item->gambar }}" alt="{{ $item->nama_barang }}" class="w-14 h-12 object-cover rounded-lg">
+                                    <div>
+                                        <h3 class="nama-barang font-semibold text-sm text-gray-800">{{ $item->nama_barang }}</h3>
+                                        <p class="text-xs text-gray-500">Rp {{ number_format($item->harga_sewa, 0, ',', '.') }} / hari</p>
+                                    </div>
                                 </div>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full whitespace-nowrap">
+                                    Stok: {{ $item->stok }}
+                                </span>
                             </div>
-                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Tersedia</span>
-                        </div>
-
-                        <div onclick="pilihBarang('Sleeping Bag', 25000, 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=200&q=80')"
-                             class="item-barang cursor-pointer flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-[#4A7C59] hover:bg-green-50/30 transition">
-                            <div class="flex items-center gap-3">
-                                <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=200&q=80" class="w-14 h-12 object-cover rounded-md">
-                                <div>
-                                    <h3 class="nama-barang font-semibold text-sm text-gray-800">Sleeping Bag</h3>
-                                    <p class="text-xs text-gray-500">Rp 25.000 / hari</p>
-                                </div>
-                            </div>
-                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Tersedia</span>
-                        </div>
-
-                        <div onclick="pilihBarang('Kompor Portable', 20000, 'https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?w=200&q=80')"
-                             class="item-barang cursor-pointer flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-[#4A7C59] hover:bg-green-50/30 transition">
-                            <div class="flex items-center gap-3">
-                                <img src="https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?w=200&q=80" class="w-14 h-12 object-cover rounded-md">
-                                <div>
-                                    <h3 class="nama-barang font-semibold text-sm text-gray-800">Kompor Portable</h3>
-                                    <p class="text-xs text-gray-500">Rp 20.000 / hari</p>
-                                </div>
-                            </div>
-                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Tersedia</span>
-                        </div>
-
-                        <div onclick="pilihBarang('Carrier 60L', 30000, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=80')"
-                             class="item-barang cursor-pointer flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-[#4A7C59] hover:bg-green-50/30 transition">
-                            <div class="flex items-center gap-3">
-                                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=80" class="w-14 h-12 object-cover rounded-md">
-                                <div>
-                                    <h3 class="nama-barang font-semibold text-sm text-gray-800">Carrier 60L</h3>
-                                    <p class="text-xs text-gray-500">Rp 30.000 / hari</p>
-                                </div>
-                            </div>
-                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Tersedia</span>
-                        </div>
-
+                        @empty
+                            <p class="text-sm text-gray-500 py-4 text-center">Belum ada data barang di database.</p>
+                        @endforelse
                     </div>
                 </div>
 
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                <!-- KANAN: DETAIL PEMINJAMAN -->
+                <form action="{{ route('penyewaan.keranjang.store') }}" method="POST"
+                      class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    @csrf
+                    <input type="hidden" name="barang_id" id="inputBarangId" value="{{ old('barang_id', $barangAwal?->id) }}">
+                    <input type="hidden" name="jumlah" value="1">
+
                     <div>
                         <h2 class="font-bold text-gray-800 mb-4">Detail Peminjaman</h2>
                         <p class="text-xs text-gray-500 mb-2">Barang Dipilih:</p>
 
-                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200 mb-6">
-                            <img id="detailGambar" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&q=80" class="w-20 h-16 object-cover rounded-md">
+                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl border border-gray-200 mb-6">
+                            <img id="detailGambar"
+                                 src="{{ $barangAwal?->gambar ?? 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&q=80' }}"
+                                 alt="Barang Dipilih"
+                                 class="w-20 h-16 object-cover rounded-lg">
                             <div>
-                                <h3 id="detailNama" class="font-bold text-gray-800">Tenda Dome 4P</h3>
-                                <p id="detailHarga" class="text-sm text-gray-600">Rp 50.000 / hari</p>
+                                <h3 id="detailNama" class="font-bold text-gray-800">{{ $barangAwal?->nama_barang ?? 'Tenda Dome 4P' }}</h3>
+                                <p id="detailHarga" class="text-sm text-gray-600">
+                                    Rp {{ number_format($barangAwal?->harga_sewa ?? 50000, 0, ',', '.') }} / hari
+                                </p>
                             </div>
                         </div>
 
@@ -157,48 +140,58 @@
                                 <label class="font-medium text-gray-700">Jumlah Hari</label>
                                 <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden">
                                     <button type="button" onclick="ubahHari(-1)" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 font-bold">-</button>
-                                    <input type="text" id="jumlahHari" value="1" readonly class="w-12 text-center font-semibold focus:outline-none">
+                                    <input type="text" name="jumlah_hari" id="jumlahHari" value="{{ old('jumlah_hari', 1) }}" readonly class="w-12 text-center font-semibold focus:outline-none">
                                     <button type="button" onclick="ubahHari(1)" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 font-bold">+</button>
                                 </div>
                             </div>
 
                             <div class="flex items-center justify-between">
                                 <label class="font-medium text-gray-700">Tanggal Pinjam</label>
-                                <input type="date" class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:border-[#4A7C59]">
+                                <input type="date" name="tanggal_pinjam" id="tanggalPinjam" value="{{ old('tanggal_pinjam') }}" onchange="hitungHariDariTanggal()" required
+                                       class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:border-[#2E5A44]">
                             </div>
 
                             <div class="flex items-center justify-between">
                                 <label class="font-medium text-gray-700">Tanggal Kembali</label>
-                                <input type="date" class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:border-[#4A7C59]">
+                                <input type="date" name="tanggal_kembali" id="tanggalKembali" value="{{ old('tanggal_kembali') }}" onchange="hitungHariDariTanggal()" required
+                                       class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:border-[#2E5A44]">
                             </div>
 
                             <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
                                 <span class="font-medium text-gray-600">Estimasi Total:</span>
-                                <span id="totalBiaya" class="text-lg font-bold text-[#1E3A2F]">Rp 50.000</span>
+                                <span id="totalBiaya" class="text-lg font-bold text-[#1E3A2F]">
+                                    Rp {{ number_format($barangAwal?->harga_sewa ?? 50000, 0, ',', '.') }}
+                                </span>
                             </div>
                         </div>
                     </div>
-                </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-5 mt-6 border-t border-gray-100">
+                        <a href="{{ route('penyewaan.keranjang') }}"
+                           class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition whitespace-nowrap">
+                            ← Keranjang
+                        </a>
+                        <button type="submit"
+                                class="px-5 py-2.5 rounded-xl bg-[#1E3A2F] text-white text-sm font-medium hover:bg-[#162b23] transition whitespace-nowrap">
+                            Simpan ke Keranjang →
+                        </button>
+                    </div>
+                </form>
 
             </div>
-
-
-            <div class="flex items-center justify-between mt-6">
-                <button class="px-5 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition">
-                    ← Kembali
-                </button>
-                <button onclick="alert('Barang berhasil disimpan ke keranjang!')" class="px-6 py-2.5 bg-[#1E3A2F] text-white rounded-lg text-sm font-medium hover:bg-[#152921] transition shadow-sm">
-                    Simpan ke Keranjang →
-                </button>
-            </div>
-        </div>
-
-    </main>
+        </main>
+    </div>
 
     <script>
-        let hargaPerHari = 50000;
+        let hargaPerHari = {{ $barangAwal?->harga_sewa ?? 50000 }};
 
-        function pilihBarang(nama, harga, gambar) {
+        function toggleSidebar() {
+            const sidebar = document.querySelector('aside');
+            if (sidebar) sidebar.classList.toggle('hidden');
+        }
+
+        function pilihBarang(id, nama, harga, gambar) {
+            document.getElementById('inputBarangId').value = id;
             document.getElementById('detailNama').innerText = nama;
             document.getElementById('detailHarga').innerText = 'Rp ' + harga.toLocaleString('id-ID') + ' / hari';
             document.getElementById('detailGambar').src = gambar;
@@ -207,26 +200,36 @@
         }
 
         function ubahHari(perubahan) {
-            let inputHari = document.getElementById('jumlahHari');
-            let hariSekarang = parseInt(inputHari.value);
+            const inputHari = document.getElementById('jumlahHari');
+            const hariSekarang = parseInt(inputHari.value) || 1;
             if (hariSekarang + perubahan >= 1) {
                 inputHari.value = hariSekarang + perubahan;
                 hitungTotal();
             }
         }
 
+        function hitungHariDariTanggal() {
+            const pinjam = document.getElementById('tanggalPinjam').value;
+            const kembali = document.getElementById('tanggalKembali').value;
+            if (pinjam && kembali) {
+                const tgl1 = new Date(pinjam);
+                const tgl2 = new Date(kembali);
+                const selisih = Math.ceil((tgl2 - tgl1) / (1000 * 60 * 60 * 24));
+                document.getElementById('jumlahHari').value = selisih > 0 ? selisih : 1;
+                hitungTotal();
+            }
+        }
+
         function hitungTotal() {
-            let hari = parseInt(document.getElementById('jumlahHari').value);
-            let total = hargaPerHari * hari;
+            const hari = parseInt(document.getElementById('jumlahHari').value) || 1;
+            const total = hargaPerHari * hari;
             document.getElementById('totalBiaya').innerText = 'Rp ' + total.toLocaleString('id-ID');
         }
 
         function cariBarang() {
-            let keyword = document.getElementById('searchInput').value.toLowerCase();
-            let items = document.querySelectorAll('.item-barang');
-
-            items.forEach(item => {
-                let nama = item.querySelector('.nama-barang').innerText.toLowerCase();
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.item-barang').forEach(item => {
+                const nama = item.querySelector('.nama-barang').innerText.toLowerCase();
                 item.style.display = nama.includes(keyword) ? 'flex' : 'none';
             });
         }
