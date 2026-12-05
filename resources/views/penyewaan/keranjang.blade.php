@@ -73,92 +73,144 @@
                 </div>
             </div>
 
-            <form action="{{ route('penyewaan.checkout.process') }}" method="POST">
-                @csrf
+            <!-- Grid 2 Kolom -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
 
-                <!-- Grid 2 Kolom -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                <!-- KIRI: RINGKASAN KERANJANG SEWA (DI LUAR FORM CHECKOUT AGAR TOMBOL HAPUS AMAN) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <h2 class="font-bold text-gray-800">Ringkasan Keranjang Sewa</h2>
 
-                    <!-- KIRI: RINGKASAN KERANJANG SEWA -->
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                        <h2 class="font-bold text-gray-800 mb-4">Ringkasan Keranjang Sewa</h2>
+                        @if($items->isNotEmpty())
+                            <form action="{{ route('penyewaan.keranjang.clear') }}" method="POST"
+                                  onsubmit="return confirm('Kosongkan seluruh barang dari keranjang?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="text-xs font-medium text-red-600 hover:text-red-800 hover:underline transition">
+                                    Kosongkan Keranjang
+                                </button>
+                            </form>
+                        @endif
+                    </div>
 
-                        <div class="space-y-3">
-                            @forelse($items as $item)
-                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200">
-                                    <div class="flex items-center gap-3">
-                                        <img src="{{ $item->barang->gambar ?? '' }}" alt="{{ $item->barang->nama_barang ?? 'Barang' }}" class="w-14 h-12 object-cover rounded-lg">
-                                        <div>
-                                            <h3 class="font-semibold text-sm text-gray-800">{{ $item->barang->nama_barang ?? 'Barang' }}</h3>
-                                            <p class="text-xs text-gray-500">
-                                                {{ $item->jumlah_hari }} Hari ({{ \Carbon\Carbon::parse($item->tanggal_pinjam)->format('d M') }} - {{ \Carbon\Carbon::parse($item->tanggal_kembali)->format('d M Y') }})
-                                            </p>
+                    <div class="space-y-3">
+                        @forelse($items as $item)
+                            @php
+                                $gambarUrl = null;
+                                if (!empty($item->barang?->gambar)) {
+                                    $gambarUrl = \Illuminate\Support\Str::startsWith($item->barang->gambar, ['http://', 'https://', '/'])
+                                        ? $item->barang->gambar
+                                        : asset('storage/' . ltrim($item->barang->gambar, '/'));
+                                }
+                            @endphp
+
+                            <div class="flex items-center justify-between gap-3 p-3 bg-gray-50 rounded-xl border border-gray-200">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    @if($gambarUrl)
+                                        <img src="{{ $gambarUrl }}" alt="{{ $item->barang->nama_barang ?? 'Barang' }}"
+                                             class="w-14 h-12 object-cover rounded-lg shrink-0">
+                                    @else
+                                        <div class="w-14 h-12 rounded-lg bg-[#1E3A2F]/10 text-[#1E3A2F] text-xs font-bold flex items-center justify-center shrink-0">
+                                            ALAT
                                         </div>
+                                    @endif
+
+                                    <div class="min-w-0">
+                                        <h3 class="font-semibold text-sm text-gray-800 truncate">
+                                            {{ $item->barang->nama_barang ?? 'Barang' }}
+                                        </h3>
+                                        <p class="text-xs text-gray-500">
+                                            {{ $item->jumlah ?? 1 }} unit • {{ $item->jumlah_hari }} Hari ({{ \Carbon\Carbon::parse($item->tanggal_pinjam)->format('d M') }} - {{ \Carbon\Carbon::parse($item->tanggal_kembali)->format('d M Y') }})
+                                        </p>
                                     </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 shrink-0">
                                     <span class="font-bold text-sm text-gray-800">
                                         Rp {{ number_format($item->subtotal, 0, ',', '.') }}
                                     </span>
+
+                                    <!-- Tombol Batalkan / Hapus 1 Item -->
+                                    <form action="{{ route('penyewaan.keranjang.destroy', $item->id) }}" method="POST"
+                                          onsubmit="return confirm('Batalkan pilihan barang ini dari keranjang?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" title="Batalkan barang"
+                                                class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100 transition">
+                                            ✕ Batal
+                                        </button>
+                                    </form>
                                 </div>
-                            @empty
-                                <p class="text-sm text-gray-500 py-6 text-center">Keranjang masih kosong.</p>
-                            @endforelse
-                        </div>
-
-                        <div class="pt-4 mt-5 border-t border-gray-100 flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Total Sementara</span>
-                            <span class="text-lg font-bold text-[#1E3A2F]">
-                                Rp {{ number_format($totalBiaya ?? 0, 0, ',', '.') }}
-                            </span>
-                        </div>
+                            </div>
+                        @empty
+                            <div class="py-8 text-center space-y-3">
+                                <p class="text-sm text-gray-500">Keranjang masih kosong.</p>
+                                <a href="{{ route('penyewaan.index') }}"
+                                   class="inline-block px-4 py-2 rounded-xl bg-[#2E5A44] text-white text-xs font-semibold hover:bg-[#1E3A2F] transition">
+                                    + Pilih Alat Camping
+                                </a>
+                            </div>
+                        @endforelse
                     </div>
 
-                    <!-- KANAN: DATA IDENTITAS PENYEWA -->
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
-                        <h2 class="font-bold text-gray-800 mb-2">Data Identitas Penyewa</h2>
+                    <div class="pt-4 mt-5 border-t border-gray-100 flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Total Sementara</span>
+                        <span class="text-lg font-bold text-[#1E3A2F]">
+                            Rp {{ number_format($totalBiaya ?? 0, 0, ',', '.') }}
+                        </span>
+                    </div>
+                </div>
 
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Nama Lengkap (Sesuai KTP/KTM)</label>
-                            <input type="text" name="nama_penyewa" value="{{ old('nama_penyewa') }}" placeholder="Masukkan nama lengkap..." required
-                                   class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#2E5A44]">
-                        </div>
+                <!-- KANAN: FORM DATA IDENTITAS PENYEWA & SUBMIT CHECKOUT -->
+                <form action="{{ route('penyewaan.checkout.process') }}" method="POST"
+                      class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    @csrf
 
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Nomor Whatsapp Aktif</label>
-                            <input type="text" name="no_hp" value="{{ old('no_hp') }}" placeholder="Contoh: 081234567890" required
-                                   class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#2E5A44]">
-                        </div>
+                    <h2 class="font-bold text-gray-800 mb-2">Data Identitas Penyewa</h2>
 
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Kartu Jaminan</label>
-                            <select name="kartu_jaminan" class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:border-[#2E5A44]">
-                                <option value="KTP">KTP (Kartu Tanda Penduduk)</option>
-                                <option value="KTM">KTM (Kartu Tanda Mahasiswa)</option>
-                                <option value="SIM">SIM (Surat Izin Mengemudi)</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Catatan Tambahan (Opsional)</label>
-                            <textarea name="catatan" rows="3" placeholder="Misal: Diambil jam 4 sore..."
-                                      class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#2E5A44]">{{ old('catatan') }}</textarea>
-                        </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Nama Lengkap (Sesuai KTP/KTM)</label>
+                        <input type="text" name="nama_penyewa" value="{{ old('nama_penyewa') }}" placeholder="Masukkan nama lengkap..." required
+                               class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#2E5A44]">
                     </div>
 
-                </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Nomor Whatsapp Aktif</label>
+                        <input type="text" name="no_hp" value="{{ old('no_hp') }}" placeholder="Contoh: 081234567890" required
+                               class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#2E5A44]">
+                    </div>
 
-                <!-- Tombol Navigasi Bawah -->
-                <div class="flex items-center justify-between gap-4 mt-6">
-                    <a href="{{ route('penyewaan.index') }}"
-                       class="px-5 py-2.5 rounded-xl bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition">
-                        ← Tambah / Ubah Barang
-                    </a>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Kartu Jaminan</label>
+                        <select name="kartu_jaminan" class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:border-[#2E5A44]">
+                            <option value="KTP" {{ old('kartu_jaminan') === 'KTP' ? 'selected' : '' }}>KTP (Kartu Tanda Penduduk)</option>
+                            <option value="KTM" {{ old('kartu_jaminan') === 'KTM' ? 'selected' : '' }}>KTM (Kartu Tanda Mahasiswa)</option>
+                            <option value="SIM" {{ old('kartu_jaminan') === 'SIM' ? 'selected' : '' }}>SIM (Surat Izin Mengemudi)</option>
+                        </select>
+                    </div>
 
-                    <button type="submit"
-                            class="px-6 py-2.5 rounded-xl bg-[#1E3A2F] text-white text-sm font-medium hover:bg-[#162b23] transition">
-                        Lanjut ke Pembayaran →
-                    </button>
-                </div>
-            </form>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Catatan Tambahan (Opsional)</label>
+                        <textarea name="catatan" rows="3" placeholder="Misal: Diambil jam 4 sore..."
+                                  class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#2E5A44]">{{ old('catatan') }}</textarea>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah -->
+                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-gray-100">
+                        <a href="{{ route('penyewaan.index') }}"
+                           class="px-4 py-2.5 rounded-xl bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition whitespace-nowrap">
+                            ← Tambah / Ubah Barang
+                        </a>
+
+                        <button type="submit" {{ $items->isEmpty() ? 'disabled' : '' }}
+                                class="px-5 py-2.5 rounded-xl bg-[#1E3A2F] text-white text-sm font-medium hover:bg-[#162b23] transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap">
+                            Lanjut ke Pembayaran →
+                        </button>
+                    </div>
+                </form>
+
+            </div>
         </main>
     </div>
 

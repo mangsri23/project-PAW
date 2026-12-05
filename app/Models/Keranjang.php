@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Keranjang extends Model
 {
+    use HasFactory;
+
+    protected $table = 'keranjangs';
+
     protected $fillable = [
         'barang_id',
         'jumlah',
@@ -16,13 +20,8 @@ class Keranjang extends Model
         'subtotal',
     ];
 
-    protected $casts = [
-        'tanggal_pinjam' => 'date',
-        'tanggal_kembali' => 'date',
-    ];
-
-    public function barang(): BelongsTo
+    public function barang()
     {
-        return $this->belongsTo(Barang::class);
+        return $this->belongsTo(Barang::class, 'barang_id');
     }
 }
