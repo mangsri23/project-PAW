@@ -35,13 +35,25 @@
                         class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-800 focus:outline-none">
                 </div>
 
-                <div>
-                    <label class="block text-xs font-medium text-gray-600 mb-1">Apa nama kota kelahiran Anda? (Sesuai saat mendaftar)</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400"><i class="fa-solid fa-key"></i></span>
-                        <input type="text" name="security_answer" required placeholder="Jawaban Keamanan"
-                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-800 focus:outline-none">
-                    </div>
+                <!-- Dropdown Pilihan Pertanyaan Keamanan (Sama seperti Register) -->
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                        <i class="fa-regular fa-circle-question"></i>
+                    </span>
+                    <select name="security_question" required
+                        class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm text-gray-700 focus:ring-2 focus:ring-emerald-800 focus:outline-none">
+                        <option value="" disabled selected>Pilih Pertanyaan Keamanan</option>
+                        <option value="Apa nama kota kelahiran Anda?" {{ old('security_question') == 'Apa nama kota kelahiran Anda?' ? 'selected' : '' }}>Apa nama kota kelahiran Anda?</option>
+                        <option value="Siapa nama hewan peliharaan pertama Anda?" {{ old('security_question') == 'Siapa nama hewan peliharaan pertama Anda?' ? 'selected' : '' }}>Siapa nama hewan peliharaan pertama Anda?</option>
+                        <option value="Apa nama gunung pertama yang Anda daki?" {{ old('security_question') == 'Apa nama gunung pertama yang Anda daki?' ? 'selected' : '' }}>Apa nama gunung pertama yang Anda daki?</option>
+                    </select>
+                </div>
+
+                <!-- Input Jawaban Pertanyaan Keamanan -->
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400"><i class="fa-solid fa-key"></i></span>
+                    <input type="text" name="security_answer" value="{{ old('security_answer') }}" required placeholder="Jawaban Pertanyaan Keamanan"
+                        class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-800 focus:outline-none">
                 </div>
 
                 <div class="relative">

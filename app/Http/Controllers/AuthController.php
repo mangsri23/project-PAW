@@ -71,14 +71,19 @@ class AuthController extends Controller
     {
         $request->validate([
             'username' => 'required|string',
+            'security_question' => 'required|string',
             'security_answer' => 'required|string',
             'password' => 'required|min:6|confirmed',
         ]);
 
-        $user = User::where('username', $request->username)->first();
+        $user = User::where('username', $request->username)
+                    ->where('security_question', $request->security_question)
+                    ->first();
 
         if (!$user || $user->security_answer !== strtolower(trim($request->security_answer))) {
-            return back()->withErrors(['username' => 'Username atau jawaban keamanan tidak cocok.']);
+            return back()->withErrors([
+                'username' => 'Username, pertanyaan keamanan, atau jawaban tidak cocok.'
+            ])->withInput();
         }
 
         $user->update([
