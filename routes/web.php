@@ -34,3 +34,11 @@ Route::get('/pengembalian', function () {
 Route::get('/pelanggan/pengembalian', function () {
     return view('pelanggan.pengembalian');
 });
+
+Route::get('/admin/dashboard', function () {
+    return view('admin.dashboard');
+})->name('admin.dashboard');
+
+Route::get('/pengguna/dashboard', function () {
+    return view('pengguna.dashboard');
+})->name('pengguna.dashboard');
